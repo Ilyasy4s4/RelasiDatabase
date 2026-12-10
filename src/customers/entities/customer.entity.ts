@@ -11,7 +11,6 @@ import {
 import { CustomerAddress } from './customer-address.entity.js';
 import { Order } from '../../orders/entities/order.entity.js';
 
-// Customer = pengguna aplikasi (pengganti entity User sebelumnya)
 @Entity('customers')
 export class Customer {
   @PrimaryGeneratedColumn('uuid')
@@ -26,11 +25,6 @@ export class Customer {
 
   @Column({ type: 'varchar', length: 20 })
   phone: string;
-
-  // Untuk login. Tidak ada di PDF, nullable dan tidak ikut terbaca
-  // saat query (select: false) supaya tidak bocor di response.
-  @Column({ type: 'varchar', length: 255, nullable: true, select: false })
-  password: string | null;
 
   // Satu pelanggan dapat menyimpan beberapa alamat
   @OneToMany(() => CustomerAddress, (address) => address.customer)

@@ -21,6 +21,8 @@ import { AuthorsModule } from './authors/authors.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { ShipmentsModule } from './shipments/shipments.module.js';
+import { RolesModule } from './roles/roles.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
 
 @Module({
   imports: [
@@ -71,6 +73,8 @@ import { ShipmentsModule } from './shipments/shipments.module.js';
     OrdersModule,
     PaymentsModule,
     ShipmentsModule,
+    RolesModule,
+    PermissionsModule,
   ],
 
   controllers: [AppController],
